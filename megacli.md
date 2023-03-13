@@ -3,16 +3,16 @@
 MegaCli commands have presented a number of questions among our users for Cisco's
 Physical Security.  Here is an attempt to explain thier meaning and uses.
 
-### 名词解释
+### Glossary
 
 Ld calls logical Device
 
-**VD(虚拟硬盘)**
+**VD(Virtual hard disk)**
 > * Virtual Drive  (VD)：Virtual hard disk, simply RAID
 > * VD State Optimal  : RAID is currently normal
 > * VD State Degraded : RAID state is abnormal, degraded or downgraded
 
-**PD(物理硬盘)**
+**PD(Physical hard disk)**
 > * Physical Drive  (PD)：Physical hard drive, the actual number of hard disks
 > * PD State Online    : The current state of the hard disk is normal
 > * PD State Fail、Unconfigured、Rebuld：The disk status is abnormal, and the disk, not configured or are being rebuilt RAID

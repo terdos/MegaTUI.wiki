@@ -1,20 +1,20 @@
-## RAID 卡策略更改
+## raid card strategy change
 
-The following operation can specify a specific virtual disk group through the `-l number`
+The follow Operation Can Specify A Specific Virtual Disk Group Through the` -l Number`
 
-### 修改 WriteBack
-```
-#/opt/MegaRAID/MegaCli/MegaCli64 -LDSetProp WB -Lall -aAll
-```
-### 修改 WriteThrough
-```
-#/opt/MegaRAID/MegaCli/MegaCli64 -LDSetProp WT -Lall -aAll
-```
-### 修改 No Write Cache if Bad BBU
-```
-#/opt/MegaRAID/MegaCli/MegaCli64 -LDSetProp NoCachedBadBBU -Lall -aAll
-```
-### 修改 Write Cache OK if Bad BBU
-```
-#/opt/MegaRAID/MegaCli/MegaCli64 -LDSetProp CachedBadBBU -Lall -aAll
-```
+### Modify writeback
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -SLDSETPROP WB -LLL -AALL
+`` `
+### Modify writethrough
+`` `
+#/Opt/Megaraid/MegaCli/MegaCli64 -SLDSETPROP WT -LLL -AALL
+`` `
+### Modify No Writ Cache if Bad BBU
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -LDSETPROP NOCACHEDBADBBU -LALL -AALL
+`` `
+### Modify Writ Cache OK If Bad BBU
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -LDSETPROP CACHEDBADBBU -LLL -AALLL
+`` `
