@@ -1,4 +1,4 @@
-## 待做事项
+## to be done
 
-* [ ] 关闭警报声音
-* [ ] 查看 rebuild 进度
+* [] Turn off the alarm sound
+* [] View Rebuild progress

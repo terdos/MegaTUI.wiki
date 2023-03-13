@@ -1,15 +1,15 @@
 ## issues
 
-## raid 卡有 CacheCade 时，程序需要处理下
-### 只输出虚拟磁盘时
+## When the raid card has cachecade, the program needs to be processed
+### When only the virtual disk is output
 ```
 [root@localhost mymegacli]# /opt/MegaRAID/MegaCli/MegaCli64 -LDInfo -Lall -aALL -nolog
-                                     
+
 
 Adapter 0 -- Virtual Drive Information:
 CacheCade Virtual Drive: 0 (Target Id: 0)
-Virtual Drive Type    : CacheCade 
-Name          : 
+Virtual Drive Type    : CacheCade
+Name          :
 RAID Level        : Primary-1, Secondary-0
 State             : Optimal
 Size          : 44.062 GB
@@ -59,7 +59,7 @@ Is VD Cached: No
 
 Exit Code: 0x00
 ```
-### 虚拟磁盘信息和物理硬盘信息一起输出时
+### Virtual disk information and physical hard disk information output together
 
  /opt/MegaRAID/MegaCli/MegaCli64 -LdPdInfo -aALL
 ```
@@ -68,8 +68,8 @@ Adapter #0
 Number of Virtual Disks: 3
 ===============================================================================
 CacheCade Virtual Drive: 0 (Target Id: 0)
-Virtual Drive Type    : CacheCade 
-Name          : 
+Virtual Drive Type    : CacheCade
+Name          :
 RAID Level        : Primary-1, Secondary-0
 State             : Optimal
 Size          : 44.062 GB
@@ -104,26 +104,26 @@ Device Firmware Level: TI35
 Shield Counter: 0
 Successful diagnostics completion on :  N/A
 SAS Address(0): 0x4433221107000000
-Connected Port Number: 1(path0) 
+Connected Port Number: 1(path0)
 Inquiry Data:             5L000E0NTX43E10050GC0LSI                        PRO6TI35
 FDE Capable: Not Capable
 FDE Enable: Disable
 Secured: Unsecured
 Locked: Unlocked
 Needs EKM Attention: No
-Foreign State: None 
-Device Speed: 6.0Gb/s 
-Link Speed: 6.0Gb/s 
+Foreign State: None
+Device Speed: 6.0Gb/s
+Link Speed: 6.0Gb/s
 Media Type: Solid State Device
 Drive:  Not Certified
 Drive Temperature :35C (95.00 F)
-PI Eligibility:  No 
+PI Eligibility:  No
 Drive is formatted for PI information:  No
 PI: No PI
 Drive's NCQ setting : N/A
 Port-0 :
 Port status: Active
-Port's Linkspeed: 6.0Gb/s 
+Port's Linkspeed: 6.0Gb/s
 Drive has flagged a S.M.A.R.T alert : No
 
 
@@ -154,26 +154,26 @@ Device Firmware Level: TI35
 Shield Counter: 0
 Successful diagnostics completion on :  N/A
 SAS Address(0): 0x4433221105000000
-Connected Port Number: 2(path0) 
+Connected Port Number: 2(path0)
 Inquiry Data:             5L000PJCTX43E10050GC0LSI                        PRO6TI35
 FDE Capable: Not Capable
 FDE Enable: Disable
 Secured: Unsecured
 Locked: Unlocked
 Needs EKM Attention: No
-Foreign State: None 
-Device Speed: 6.0Gb/s 
-Link Speed: 6.0Gb/s 
+Foreign State: None
+Device Speed: 6.0Gb/s
+Link Speed: 6.0Gb/s
 Media Type: Solid State Device
 Drive:  Not Certified
 Drive Temperature :36C (96.80 F)
-PI Eligibility:  No 
+PI Eligibility:  No
 Drive is formatted for PI information:  No
 PI: No PI
 Drive's NCQ setting : N/A
 Port-0 :
 Port status: Active
-Port's Linkspeed: 6.0Gb/s 
+Port's Linkspeed: 6.0Gb/s
 Drive has flagged a S.M.A.R.T alert : No
 
 
@@ -223,26 +223,26 @@ Device Firmware Level: AA70
 Shield Counter: 0
 Successful diagnostics completion on :  N/A
 SAS Address(0): 0x50015b20981a140c
-Connected Port Number: 0(path0) 
+Connected Port Number: 0(path0)
 Inquiry Data:       PN1334PEHXE59SHGST HUS724040ALA640                    MFAOAA70
 FDE Capable: Not Capable
 FDE Enable: Disable
 Secured: Unsecured
 Locked: Unlocked
 Needs EKM Attention: No
-Foreign State: None 
-Device Speed: 6.0Gb/s 
-Link Speed: 6.0Gb/s 
+Foreign State: None
+Device Speed: 6.0Gb/s
+Link Speed: 6.0Gb/s
 Media Type: Hard Disk Device
 Drive:  Not Certified
 Drive Temperature :34C (93.20 F)
-PI Eligibility:  No 
+PI Eligibility:  No
 Drive is formatted for PI information:  No
 PI: No PI
 Drive's NCQ setting : N/A
 Port-0 :
 Port status: Active
-Port's Linkspeed: 6.0Gb/s 
+Port's Linkspeed: 6.0Gb/s
 Drive has flagged a S.M.A.R.T alert : No
 
 
@@ -292,26 +292,26 @@ Device Firmware Level: AA70
 Shield Counter: 0
 Successful diagnostics completion on :  N/A
 SAS Address(0): 0x50015b20981a140d
-Connected Port Number: 0(path0) 
+Connected Port Number: 0(path0)
 Inquiry Data:       PN1334PEHX3TTSHGST HUS724040ALA640                    MFAOAA70
 FDE Capable: Not Capable
 FDE Enable: Disable
 Secured: Unsecured
 Locked: Unlocked
 Needs EKM Attention: No
-Foreign State: None 
-Device Speed: 6.0Gb/s 
-Link Speed: 6.0Gb/s 
+Foreign State: None
+Device Speed: 6.0Gb/s
+Link Speed: 6.0Gb/s
 Media Type: Hard Disk Device
 Drive:  Not Certified
 Drive Temperature :33C (91.40 F)
-PI Eligibility:  No 
+PI Eligibility:  No
 Drive is formatted for PI information:  No
 PI: No PI
 Drive's NCQ setting : N/A
 Port-0 :
 Port status: Active
-Port's Linkspeed: 6.0Gb/s 
+Port's Linkspeed: 6.0Gb/s
 Drive has flagged a S.M.A.R.T alert : No
 
 

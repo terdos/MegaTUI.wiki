@@ -1,6 +1,6 @@
 ## RAID 卡策略更改
 
-下面操作可以通过 `-L数字` 指定特定的虚拟磁盘组 
+The following operation can specify a specific virtual disk group through the `-l number`
 
 ### 修改 WriteBack
 ```

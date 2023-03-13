@@ -1,65 +1,65 @@
-## LDInfo
+## ldinfo
 
-查看所有 RAID 卡的 Virtual Disk 信息
-```
-#/opt/MegaRAID/MegaCli/MegaCli64 -LDInfo -Lall -aALL -nolog
-```
-* -LALL 表示查看所有 Virtual Disk，-L0 表示下标为 0 的 Virtual Disk
-* -aALL 表示所有 RAID ,-a0 表示第一个 RAID 卡，-a1 表示第二个，
-```
-[root@ xxxx]# /opt/MegaRAID/MegaCli/MegaCli64 -LDInfo -Lall -aALL -nolog                                 
+Check the Virtual Disk information of all raid cards
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -LDINFO -LALL -AALL -NOLOG
+`` `
+* -Lall means viewing all Virtual Disk, -L0 represents Virtual Disk with 0 bidding 0
+* -AALL represents all raids, -a0 represents the first raid card, -a1 represents the second,
+`` `
+[root@ xxxx]#/OPT/Megaraid/MegaCli/MegaCli64 -LDINFO -LALL -AALL -NOLOG
 
-Adapter 0 -- Virtual Drive Information:
-Virtual Drive: 0 (Target Id: 0)
-Name                :
-RAID Level          : Primary-6, Secondary-0, RAID Level Qualifier-3
-Size                : 10.908 TB
-Sector Size         : 512
-Parity Size         : 3.635 TB
-State               : Optimal   <<<< 这是正常的状态
-Strip Size          : 64 KB
-Number Of Drives    : 8         <<<< RAID组包含8块磁盘
-Span Depth          : 1         <<<< 深度若是1，RAID 6
-Default Cache Policy: WriteThrough, ReadAheadNone, Direct, No Write Cache if Bad BBU
-Current Cache Policy: WriteThrough, ReadAheadNone, Direct, No Write Cache if Bad BBU
-Default Access Policy: Read/Write
+Adapter 0 - Virtual Drive Information:
+Virtual Drive: 0 (target ID: 0)
+Name:
+Raid level: Primary-6, Secondary-0, Raid Level Qualifier-3
+Size: 10.908 TB
+Sector size: 512
+Parity size: 3.635 TB
+State: Optimal <<<< This is a normal state
+Strip size: 64 kb
+Number of drives: 8 <<<< RAID group contains 8 disks
+Span depth: 1 <<<< If the depth is 1, RAID 6
+Default Cache Policy: Writethrough, Readaheadnone, Direct, No Write Cache If Bad BBU
+Current Cache Policy: Writethrough, ReadaHeadnone, Direct, No Writ Cache If Bad BBU
+Default access policy: Read/write
 Current Access Policy: Read/Write
-Disk Cache Policy   : Disabled
-Encryption Type     : None
-Is VD Cached: No
-```
-### RAID型号对应表信息如下：
-```
-RAID Level : Primary-1, Secondary-0, RAID Level Qualifier-0" #代表Raid 1
-RAID Level : Primary-0, Secondary-0, RAID Level Qualifier-0" #代表Raid 0
-RAID Level : Primary-5, Secondary-0, RAID Level Qualifier-3" #代表Raid 5
-RAID Level : Primary-6, Secondary-0, RAID Level Qualifier-3" #代表Raid 6
-RAID Level : Primary-1, Secondary-3, RAID Level Qualifier-0" #代表Raid10
-```
+Disk cache policy: disabled
+Encryption Type: None
+IS VD Cached: NO
+`` `
+### raid model corresponding table information as follows:
+`` `
+Raid level: Primary-1, Secondary-0, Raid Level Qualifier-0 " #Represents raid 1
+Raid level: Primary-0, Secondary-0, Raid Level Qualifier-0 " #Represents raid 0
+Raid level: Primary-5, Secondary-0, raid level qualifier-3 " #represents Raid 5
+Raid level: Primary-6, Secondary-0, Raid Level Qualifier-3 " #Represents RAID 6
+Raid level: Primary-1, Secondary-3, Raid Level Qualifier-0 " #represents Raid10
+`` `
 
-### RAID卡缓存策略
+### Raid card cache strategy
 
-```
-Default Cache Policy: WriteThrough, ReadAheadNone, Direct, No Write Cache if Bad BBU
-Current Cache Policy: WriteThrough, ReadAheadNone, Direct, No Write Cache if Bad BBU
-```
-第一部分：
+`` `
+Default Cache Policy: Writethrough, Readaheadnone, Direct, No Write Cache If Bad BBU
+Current Cache Policy: Writethrough, ReadaHeadnone, Direct, No Writ Cache If Bad BBU
+`` `
+first part:
 
-* WriteBack:写缓存策略
-* WriteThrough:直接写入磁盘，不使用RAID卡缓存。
+* WriteBack: Write the cache strategy
+* Writethrough: Write directly to the disk without using the RAID card cache.
 
-第二部分：
+the second part:
 
-* ReadAheadNone:不开启预读
-* ReadAhead:开启预读，在读操作的时候，预先把后面顺序的数据载入raid卡缓存，在顺序读的环境中能提供很好的性能，但是在随机读的环境中反而降低读的性能（适合文件系统，不适合数据库系统）
-* ReadAdaptive:自适应预读，在缓存和I/O空闲时选择预读，默认策略。
+* ReadaHeadnone: Do not turn on pre -reading
+* Readahead: Open the pre -reading. When reading operations, the data of the later sequence is carried into the RAID card cache in advance, which can provide good performance in the sequential reading environment, but in the random reading environment, it will reduce the performance of reading (Suitable for the file system, not suitable for the database system)
+* Readadaptive: Adaptive pre -reading, pre -reading in cache and I/O free, default strategy.
 
-第三部分：
+the third part:
 
-* Direct:读操作不缓存到RAID卡缓存。【默认配置】
-* Cached:读操作缓存到RAID卡缓存。
+* Direct: The read operation does not cache to the RAID card cache.【default allocation】
+* Cached: Reading operation cache to the RAID card cache.
 
-第四部分：如果BBU(电池)出现问题是否启用Write Cache
+Part 4: If there is a problem with the BBU (battery), whether the Write Cache is enabled
 
-* No Write Cache if Bad BBU:如果BBU出现问题不使用Write Cache，从WriteBack自动切换到WriteThrough，默认配置。
-* Write Cache OK if Bad BBU: 如果BBU出现问题仍启用Write Cache,这种配置是非常不安全的，除非是有UPS或者双电源的情况下。
+* No write cache if bad BBU: If there is a problem with the BBU, it does not use Writ Cache, and automatically switch from WriteBack to WritThrough, and configure it by default.
+* Write Cache OK If Bad BBU: If there is a problem with the BBU, Write Cache is still enabled. This configuration is very unsafe, unless there is a UPS or dual power supply.

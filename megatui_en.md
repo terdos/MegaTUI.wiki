@@ -1,4 +1,4 @@
-## MegaTui :+1: 
+## MegaTui :+1:
 <!-- vim-markdown-toc GFM -->
 * [1 Description](#1-description)
     * [1.1 Support system](#11-support-system)
@@ -43,27 +43,27 @@ MegaCli needs to be installed on the machine
 
 ```
  ┌───────────────────────┤ status_raid ├───────────────────────┐
- │                                                             │ 
- │ raidID  VD    ED  slotID   raw_size       firmware_state    │ 
- │   1     1    252    0       1.819tb      online, spun up    │ 
- │   1     0    252    1       1.819tb      online, spun up    │ 
- │   1     0    252    2       1.819tb      online, spun up    │ 
- │   1     0    252    3       1.819tb      online, spun up    │ 
- │   1     0    252    4       1.819tb      online, spun up    │ 
- │   1     0    252    5       1.819tb      online, spun up    │ 
- │   1     -    252    6       1.819tb    hotspare, spun down  │ 
- │   1     -    252    7       1.819tb    hotspare, spun down  │ 
- │                          ┌──────┐                           │ 
- │                          │ 确定 │                           │ 
- │                          └──────┘                           │ 
- │                                                             │ 
- │                                                             │ 
- └─────────────────────────────────────────────────────────────┘ 
+ │                                                             │
+ │ raidID  VD    ED  slotID   raw_size       firmware_state    │
+ │   1     1    252    0       1.819tb      online, spun up    │
+ │   1     0    252    1       1.819tb      online, spun up    │
+ │   1     0    252    2       1.819tb      online, spun up    │
+ │   1     0    252    3       1.819tb      online, spun up    │
+ │   1     0    252    4       1.819tb      online, spun up    │
+ │   1     0    252    5       1.819tb      online, spun up    │
+ │   1     -    252    6       1.819tb    hotspare, spun down  │
+ │   1     -    252    7       1.819tb    hotspare, spun down  │
+ │                          ┌──────┐                           │
+ │                          │ Sure │                           │
+ │                          └──────┘                           │
+ │                                                             │
+ │                                                             │
+ └─────────────────────────────────────────────────────────────┘
 ```
 > * RAIDID ：RAID card ID, used to identify multiple RAID card.
 > * VD ：RAID logical disk group ID(Hot spare disk shows as "-")
 > * ED ：Enclosure_id
-> * SlotID ：Slot_number 
+> * SlotID ：Slot_number
 > * Raw_size ：Disk size
 > * Firmware_state ：Disk status
 ## 3 Other

@@ -1,22 +1,18 @@
-## 🐇 MegaTui --- MegaCli 终端界面管理工具
-## 1 使用(Usage)
-> *  [🔨 MegaTui 中文手册](https://github.com/BillWang139967/MegaTUI/wiki/megatui)
-> *  [🔨 MegaTui english manual](https://github.com/BillWang139967/MegaTUI/wiki/megatui_en)
-## 2 附录
-### 2.1 相关管理 RAID 工具
-* Megacli 工具(终端命令行管理)-----------[MegaCli](https://github.com/BillWang139967/MegaTUI/wiki/megacli)
-  * [MegaCli 帮助信息](https://github.com/BillWang139967/MegaTUI/wiki/megacli_help)
-  * [查看 BBU 状态](https://github.com/BillWang139967/MegaTUI/wiki/megacli_bbu)
-  * 逻辑磁盘组管理
-    * [显示所有逻辑磁盘组 LD 信息 ldinfo](https://github.com/BillWang139967/MegaTUI/wiki/ldinfo)
-    * [在线创建和删除 RAID0](https://github.com/BillWang139967/MegaTUI/wiki/megacli_create_del_raid0)
-    * [更改逻辑磁盘组 LD 策略](https://github.com/BillWang139967/MegaTUI/wiki/megacli_LDSetProp)
-  * 物理磁盘管理
-    * [Pdinfo](https://github.com/BillWang139967/MegaTUI/wiki/pdinfo)
-  * 关闭蜂鸣
-    * [AlarmSilence](https://github.com/BillWang139967/MegaTUI/wiki/AlarmSilence)
-* WebBIOS 管理 RAID(需要重启)---------[简介](https://github.com/BillWang139967/MegaTUI/wiki/webbios_raid)
-
-
-
-
+## e Megatui --- MegaCli terminal interface management tool
+## 1 Use (usage)
+> * [🔨 Megatui Chinese manual] (https://github.com/billwang139967/megatui/wiki/megatai))
+> * [🔨 Megatai English Manual] (https://github.com/billwang139967/megatai/wiki/megatai_en)
+## 2 Appendix
+### 2.1 Related management RAID tool
+* MegaCli tool (terminal command line management) ------------- [megaCli] (https://github.com/billwang139967/megatui/wiki/megaCli)
+  ?
+  * [View BBU Status] (https://github.com/billwang139967/megatui/wiki/megaCli_bbu))
+  * Logic disk group management
+    * [Show all logic disk group LDINFO] (https://github.com/billwang139967/megatui/wiki/ldinfo)
+    * [Create online and delete raid0] (https://github.com/billwang139967/megatai/wiki/megacli_create_del_raid0)
+    * [Change the logic disk group LD strategy] (https://github.com/billwang139967/megatai/wiki/megaCli_ldSetprop))
+  * Physical disk management
+    * [Pdinfo] (httts://github.com/billwang139967/megatui/wiki/pdinfo)
+  * Close the bee
+    ?
+* Webbios Management RAID (Need to restart) --------- [Introduction] (https://github.com/billwang139967/megatui/wiki/webbios_raid)

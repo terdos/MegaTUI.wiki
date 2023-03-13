@@ -1,123 +1,123 @@
-## 在线创建与删除 raid0
+## RAID0
 
-<!-- vim-markdown-toc GFM -->
-* [1 创建前准备](#1-创建前准备)
-* [2 创建 raid0](#2-创建-raid0)
-    * [2.1 对外来配置进行处理](#21-对外来配置进行处理)
-    * [2.1 创建 Raid0](#21-创建-raid0)
-* [3 删除 raid0](#3-删除-raid0)
-    * [3.1 删除阵列：](#31-删除阵列)
+<!-Vim-Markdown-TOC GFM->
+* [1 Preparation before creation] (#1-Preparation before creation)
+* [2 Create raid0] (#2- Create -raid0)
+    * [2.1 Treatment of external configuration] (#21- Treatment of external configuration)
+    * [2.1 Create RAID0] (#21- Create -raid0)
+* [3 Delete RAID0] (#3-Delete -raid0)
+    * [3.1 Delete array:] (#31-delete array)
 
-<!-- vim-markdown-toc -->
+<!-Vim-Markdown-Toc->
 
-## 1 创建前准备
+## 1 Preparation before creation
 
-用 MegaCli 做阵列，最重要是就是这三个系数：
-```
+The most important thing is these three coefficients with MegaCli:
+`` `
 Adapter #0
-Enclosure Device ID: 32
-Slot Number: 0
-```
-分别代表了 -PhysDrv[E0:S0,E1:S1,...] -aN       #物理磁盘的 enclosure 号：slot 号  -a 是阵列卡号
+Enclosure device id: 32
+Slot number: 0
+`` `
+Represents -Physdrv [E0: S0, E1: S1, ...] -an #The enclosure number of the physical disk: Slot Number -A is the array card number
 
-这些参数可以通过下面的命令得到。
+These parameters can be obtained through the following command.
 
-查看阵列卡信息
-```
-$/opt/MegaRAID/MegaCli/MegaCli64 -AdpAllInfo -aALL
-```
-查看所有物理硬盘状态
-```
-$/opt/MegaRAID/MegaCli/MegaCli64 -PDList -a0
-```
-查看逻辑盘详细信息
-```
-$/opt/MegaRAID/MegaCli/MegaCli64 -LdPdInfo -aALL
-```
-查看单个盘的详细信息
-```
-# /opt/MegaRAID/MegaCli/MegaCli64 -pdInfo -PhysDrv[32:3] -aALL
-Adapter 0: Device at Enclosure - 32, Slot - 3 is not found.
-```
+View array card information
+`` `
+$/Opt/Megaraid/MegaCli/MegaCli64 -ADPALLINFO -AALL
+`` `
+View all physical hard disks status
+`` `
+$/Opt/Megaraid/MegaCli/MegaCli64 -PDList -A0
+`` `
+View logic disk details
+`` `
+$/OPT/Megaraid/MegaCli/MegaCli64 -dpdinfo -AALL
+`` `
+Check the detailed information of a single disk
+`` `
+#/Opt/Megaraid/MegaCli/MegaCli64 -PDInfo -PHYSDRV [32: 3] -Aalll
+Adapter 0: device at enClosure -32, slot -3 is not found.
+`` `
 
-像我新增加的硬盘就是 [32:2]
+Like my newly added hard disk is [32: 2]
 
-## 2 创建 raid0
+## 2 Create raid0
 
 
-### 2.1 对外来配置进行处理
+### 2.1 Treatment of external configuration
 
-新插入的磁盘之前做过 raid 的话，需要对外来配置进行处理
+If the newly inserted disk has done RAID before, it needs to be processed to the external configuration
 
-这里我的硬盘被标记为“Foreign”外来配置，要清除一下，不然会报下面这个错误：
-```
-The specified physical disk does not have the appropriate attributes to complete
-the requested command.
-Exit Code: 0x26
-```
+Here, my hard disk is marked as "Foreign" external configuration. To clear it, otherwise you will report the following error:
+`` `
+The Specified Physical Disk Dest Have the ApproPributes to Complete
+The requested commit.
+Exit code: 0x26
+`` `
 
-扫描外来配置的个数：
-```
-# /opt/MegaRAID/MegaCli/MegaCli64 -cfgforeign -scan -a0
-There are 1 foreign configuration(s) on controller 0.
-Exit Code: 0x00
-```
+Scan the number of foreign configuration:
+`` `
+#/Opt/Megaraid/MegaCli/MegaCli64 -cFGFOREIGN -SCAN -A0
+There are 1 foreign configuration (s) on controller 0.
+Exit code: 0x00
+`` `
 
-清除外来配置：
-```
-# /opt/MegaRAID/MegaCli/MegaCli64 -cfgforeign -clear -a0
-Foreign configuration 0 is cleared on controller 0.
-Exit Code: 0x00
-```
-再次扫描外来配置的个数：
-```
-# /opt/MegaRAID/MegaCli/MegaCli64 -cfgforeign -scan -a0
-There is no foreign configuration on controller 0.
-Exit Code: 0x00
-```
+Clear foreign configuration:
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -cFgForeign -CLEAR -A0
+Foreign configuration 0 is clear on controller 0.
+Exit code: 0x00
+`` `
+Scan the number of foreign configuration again:
+`` `
+#/Opt/Megaraid/MegaCli/MegaCli64 -cFGFOREIGN -SCAN -A0
+There is no fireign configuration on controller 0.
+Exit code: 0x00
+`` `
 
-### 2.1 创建 Raid0
-#### 有 BBU(备用电池时)
-```
-#/opt/MegaRAID/MegaCli/MegaCli64 -CfgLdAdd -r0[8:15] WB RA Direct NoCachedBadBBU -strpsz256 -a0 -Nolog
-```
-#### 没有BBU(备用电池时)
-```
-#/opt/MegaRAID/MegaCli/MegaCli64 -CfgLdAdd -r0[8:15] WT RA Direct NoCachedBadBBU -strpsz256 -a0 -Nolog
-```
-参数 [WT|WB] [NORA|RA|ADRA] [Direct|Cached] [CachedBadBBU|NoCachedBadBBU]
+### 2.1 Create raid0
+#### There are BBU (when spare battery)
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -CFGLDDD -R0 [8:15] WB Ra Direct Nocachedbadbbu -Strpsz256 -A0 -NOLOG
+`` `
+#### Without BBU (when spare battery)
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -CFGLDDD -R0 [8:15] WT RA Direct NoCachedbadbbu -Strpsz256 -A0 -NOLOG
+`` `
+Parameter [WT | WB] [NORA | Ra | ADRA] [Direct | Cached] [Cachedbadbbu | NoCachedbadbbu]
 
-第一部分[WT|WB]：
+Part 1 [WT | WB]:
 
-* WriteBack:写缓存策略
-* WriteThrough:直接写入磁盘，不使用RAID卡缓存。
+* WriteBack: Write the cache strategy
+* Writethrough: Write directly to the disk without using the RAID card cache.
 
-第二部分[NORA|RA|ADRA]：
+Part 2 [Nora | Ra | ADRA]:
 
-* ReadAheadNone:不开启预读
-* ReadAhead:开启预读，在读操作的时候，预先把后面顺序的数据载入raid卡缓存，在顺序读的环境中能提供很好的性能，但是在随机读的环境中反而降低读的性能（适合文件系统，不适合数据库系统）
-* ReadAdaptive:自适应预读，在缓存和I/O空闲时选择预读，默认策略。
+* ReadaHeadnone: Do not turn on pre -reading
+* Readahead: Open the pre -reading. When reading operations, the data of the later sequence is carried into the RAID card cache in advance, which can provide good performance in the sequential reading environment, but in the random reading environment, it will reduce the performance of reading (Suitable for the file system, not suitable for the database system)
+* Readadaptive: Adaptive pre -reading, pre -reading in cache and I/O free, default strategy.
 
-第三部分[Direct|Cached]：
+Part 3 [Direct | Cacated]:
 
-* Direct:读操作不缓存到RAID卡缓存。【默认配置】
-* Cached:读操作缓存到RAID卡缓存。
+* Direct: The read operation does not cache to the RAID card cache.【default allocation】
+* Cached: Reading operation cache to the RAID card cache.
 
-第四部分：如果BBU(电池)出现问题是否启用Write Cache [CachedBadBBU|NoCachedBadBBU]
+Part 4: If there is a problem with the BBU (battery), whether the Writ Cache [Cachedbadbbu | NoCacheDBADBBU]
 
-* No Write Cache if Bad BBU:如果BBU出现问题不使用Write Cache，从WriteBack自动切换到WriteThrough，默认配置。
-* Write Cache OK if Bad BBU: 如果BBU出现问题仍启用Write Cache,这种配置是非常不安全的，除非是有UPS或者双电源的情况下。
+* No write cache if bad BBU: If there is a problem with the BBU, it does not use Writ Cache, and automatically switch from WriteBack to WritThrough, and configure it by default.
+* Write Cache OK If Bad BBU: If there is a problem with the BBU, Write Cache is still enabled. This configuration is very unsafe, unless there is a UPS or dual power supply.
 
-## 3 删除 raid0
+## 3 Delete RAID0
 
-### 3.1 删除阵列：
-```
-# /opt/MegaRAID/MegaCli/MegaCli64  -cfglddel  -L0 -a0
-```
-删除指定的 raid 组 (Target Id: 0) 的 raid 组，可以通过上面的“查看逻辑盘详细信息”得到。
+### 3.1 Delete array:
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -CFGLDEL -L0 -A0
+`` `
+Delete the RAID group of the specified RAID group (Target ID: 0), which can be obtained through the "View Logic Disciplinary Information" above.
 
-查看硬盘的重建情况：
-```
-# /opt/MegaRAID/MegaCli/MegaCli64 -PDRbld -ProgDsply -PhysDrv [12:7] -aALL
-Device(Encl-12 Slot-7) is not in rebuild process
-```
+View the reconstruction of the hard disk:
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -PDRBLD -PROGDSPLY -PHYSDRV [12: 7] -Aallll
+Device (Encl-12 Slot-7) is not in Rebuild Process
+`` `

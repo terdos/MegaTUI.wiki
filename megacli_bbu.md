@@ -1,16 +1,16 @@
-## 查看 BBU 状态
+## View BBU status
 
-查看RAID卡电池情况
-```
-#/opt/MegaRAID/MegaCli/MegaCli64 -AdpBbuCmd -GetBbuStatus -aAll
-```
-如果返回如下错误那么可能是RAID卡BUU电池有问题或者没有电池保护功能：
-```
-Adapter 0: Get BBU Status Failed.
+View RAID card battery situation
+`` `
+#/OPT/Megaraid/MegaCli/MegaCli64 -ADPBBUCMD -Getbustatus -AALL
+`` `
+If the following error is returned, it may be a problem with the RAID card BUU battery or there is no battery protection function:
+`` `
+Adapter 0: get bbu status failed.
 
-FW error description:
+Fw error description:
 
-  The required hardware component is not present. 
+  The required hardware component is not present.
 
-Exit Code: 0x22
-```
+Exit code: 0x22
+`` `
